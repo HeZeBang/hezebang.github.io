@@ -47,6 +47,15 @@ export const friendsConfig: FriendLink[] = [
 		enabled: true,
 	},
 	{
+		title: "云朵角落",
+		imgurl: "https://image.honahec.cc/avatar.png",
+		desc: "Honahec's Blog",
+		siteurl: "https://blog.honahec.cc",
+		tags: ["Blog"],
+		weight: 5,
+		enabled: true,
+	},
+	{
 		title: "Yangyu Chen",
 		imgurl: "https://avatars.githubusercontent.com/u/8191303?v=4",
 		desc: "期待下次一起写项目！",
