@@ -34,22 +34,9 @@
 
 #v(-0.5em)
 *Research Interests*:
-    I am currently focusing on _*computer architecture*_, _*high performance*_ and _*intelligent storage*_, with a particular focus on optimizing heterogeneous computing and parallel computing, as well as high-concurrency and distributed file system.
-
-= Internships
-
-#exp(
-  role: "System Dev",
-  project: "SiFlow/Scitix (UbiQuant)",
-  summary: "AI Infra - Distributed storage / cache system. Connects to LMCache.",
-  date: "Sep 2025 - Nov 2025",
-  tech: "C++, Python, k8s",
-  details: [
-    - I was responsible for developing the dynamic scaling and failover features for distributed storage, and I implemented a task queue based on a sliding window to avoid performance spikes.
-    - I also wrote correctness tests and a large number of unit tests for the project to ensure that the functions worked properly.
-  ]
-)
-= /*#emoji.lightbulb*/ Skills
+    I am currently focusing on _*computer architecture*_, _*high performance computing*_, with a particular focus on optimizing heterogeneous computing and parallel computing, as well as high-concurrency and distributed file system.
+    
+// = /*#emoji.lightbulb*/ Skills
 #skills((
   ("Expertise", (
     [HPC],
@@ -81,8 +68,58 @@
     [`LaTeX/Typst`]
   )),
 ))
+= Internships
+
+#exp(
+  role: "System Dev",
+  project: "SiFlow/Scitix (UbiQuant)",
+  summary: "AI Infra - Distributed storage / cache system. Connects to LMCache.",
+  date: "Sep 2025 - Nov 2025",
+  tech: "C++, Python, k8s",
+  details: [
+    - I was responsible for developing the dynamic scaling and failover features for distributed storage, and I implemented a task queue based on a sliding window to avoid performance spikes.
+    - I also wrote correctness tests and a large number of unit tests for the project to ensure that the functions worked properly.
+  ]
+)
+
+#exp(
+  role: "CoreDev Intern",
+  project: "Jump Trading",
+  summary: "MF Trading Infra Development, 2026 Summer Intern Class",
+  date: "Jun 2026 - Sep 2026",
+  tech: "C++, Python",
+  details: [
+    - Designed and implemented a custom transmission layer for mid-frequency trading, bridging Python applications with an existing UDP-based communication infrastructure, which is a flexible and reliable protocol with Python support to improve interoperability and communication efficiency.
+    - Optimized data loading pipelines with Megatron and implemented SSEA order-based data backfilling, improving the efficiency and reliability of large-scale data processing.
+
+  ]
+)
 
 = Competitions
+
+#exp(
+  role: "Special Prize (Rank 1st)",
+  project: "NSCSCC 2025 (Loongson Cup)",
+  date: "2025 Jun.",
+  tech: "Verilog, Vivado, C, ASM",
+  summary: "National Student Computer System Capability Challenge",
+  details: [
+    - We are designing a *high-performance* chip supporting the *LoongArch* instruction set on the FPGA of the Artix-7 kit. And *we've defeated Tsinghua University and Fudan University, ranked 1st!*
+    - We have run the *Linux system* on this chip and ported specific programs, performing targeted *profiling* and *optimization* for the performance of those specific programs.
+  ]
+)
+
+#exp(
+  role: "2'nd Prize",
+  project: "ASC 25",
+  date: "2025 Jan.",
+  summary: "Student supercomputing challenge of ASC",
+  tech: "Slurm, C, Python, ARM-Forge",
+  details: [
+    - We have optimized *HPL* and *HPCG* with special tuning based on the CPU and GPU architectures we use, allowing them to achieve more than 90% of the theoretical results!
+    - We've transferred *AlphaFold3* from GPU to CPU, and we've done some optimizations.
+  ]
+)
 
 #exp(
   role: "Software First Prize",
@@ -96,17 +133,6 @@
   ]
 )
 
-#exp(
-  role: "Special Prize (Rank 1st)",
-  project: "NSCSCC 2025 (Loongson Cup)",
-  date: "2025 Jun.",
-  tech: "Verilog, Vivado, C, ASM",
-  summary: "National Student Computer System Capability Challenge",
-  details: [
-    - We are designing a *high-performance* chip supporting the *LoongArch* instruction set on the FPGA of the Artix-7 kit. And *we've defeated Tsinghua University and Fudan University, ranked 1st!*
-    - We have run the *Linux system* on this chip and ported specific programs, performing targeted *profiling* and *optimization* for the performance of those specific programs.
-  ]
-)
 
 // #exp(
 //   role: "Ongoing",
@@ -121,17 +147,6 @@
 //   ]
 // )
 
-#exp(
-  role: "2'nd Prize",
-  project: "ASC 25",
-  date: "2025 Jan.",
-  summary: "Student supercomputing challenge of ASC",
-  tech: "Slurm, C, Python, ARM-Forge",
-  details: [
-    - We have optimized *HPL* and *HPCG* with special tuning based on the CPU and GPU architectures we use, allowing them to achieve more than 90% of the theoretical results!
-    - We've transferred *AlphaFold3* from GPU to CPU, and we've done some optimizations.
-  ]
-)
 
 // #pagebreak(weak: true)
 
@@ -209,17 +224,6 @@
 //   ]
 // )
 
-#exp(
-  role: "Jump Trading School Project",
-  project: "JPO - An Order-Based Market Data feed",
-  date: "Oct 2025",
-  summary: "An efficient implementation of orderbook.",
-  tech: "C++",
-  details: [
-    - I implemented an efficient orderbook with high efficiency. Profiled between different hash implementation, high performance data structure and algorithms.
-    - Supports Augumented BST Tree to trace history, uses Flat Hashmap, and optimized in instruction-level with Intel VTune to be cache friendlier.
-  ]
-)
 
 #exp(
   role: "OSPP Personal Project",
@@ -330,15 +334,27 @@
 //   ]
 // )
 
-= /*#emoji.books*/ Roles
-
 #exp(
-  role: "President",
-  project: "GeekPie Association, GeekPie HPC Team",
-  // summary: "A comprehensive technology-based science and innovation society",
-  summary: [I'm the *president of GeekPie Association*, a comprehensive technology-based science and innovation society. I'm also the *team leader of the GeekPie HPC team*, participated in ASC/SCC/ISC.],
-  // date: "Feb 2024 - Present",
+  role: "School Project",
+  project: "JPO - An Order-Based Market Data feed",
+  date: "Oct 2025",
+  summary: "An efficient implementation of orderbook.",
+  tech: "C++",
+  details: [
+    - I implemented an efficient orderbook with high efficiency. Profiled between different hash implementation, high performance data structure and algorithms.
+    - Supports Augumented BST Tree to trace history, uses Flat Hashmap, and optimized in instruction-level with Intel VTune to be cache friendlier.
+  ]
 )
+
+// = /*#emoji.books*/ Roles
+
+// #exp(
+//   role: "President",
+//   project: "GeekPie Association, GeekPie HPC Team",
+//   // summary: "A comprehensive technology-based science and innovation society",
+//   summary: [I'm the *president of GeekPie Association*, a comprehensive technology-based science and innovation society. I'm also the *team leader of the GeekPie HPC team*, participated in ASC/SCC/ISC.],
+//   // date: "Feb 2024 - Jan 2026",
+// )
 
 // #exp(
 //   role: "Team Member",
