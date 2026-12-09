@@ -36,6 +36,14 @@ export type SiteConfig = {
 	// 字体配置
 	font: FontConfig;
 
+	// 站长平台站点验证（搜索引擎所有权验证），值为平台提供的验证码
+	verification?: {
+		google?: string; // <meta name="google-site-verification">
+		bing?: string; // <meta name="msvalidate.01">
+		baidu?: string; // <meta name="baidu-site-verification">
+		yandex?: string; // <meta name="yandex-verification">
+	};
+
 	// 站点开始日期，用于计算运行天数
 	siteStartDate?: string; // 格式: "YYYY-MM-DD"
 

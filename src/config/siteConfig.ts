@@ -75,6 +75,11 @@ export const siteConfig: SiteConfig = {
 		followTheme: false,
 	},
 
+	// 站长平台站点验证（搜索引擎所有权验证），填平台给出的验证码
+	verification: {
+		bing: "EE6254F9296A9D01615F746A36B9551E",
+	},
+
 	// 站点开始日期，用于统计运行天数
 	siteStartDate: "2025-01-01",
 

@@ -116,6 +116,29 @@ const siteLang = lang.replace("_", "-");
     }
     <meta name="author" content={profileConfig.name} />
 
+    <!-- 站长平台站点验证 -->
+    {siteConfig.verification?.google && (
+      <meta
+        name="google-site-verification"
+        content={siteConfig.verification.google}
+      />
+    )}
+    {siteConfig.verification?.bing && (
+      <meta name="msvalidate.01" content={siteConfig.verification.bing} />
+    )}
+    {siteConfig.verification?.baidu && (
+      <meta
+        name="baidu-site-verification"
+        content={siteConfig.verification.baidu}
+      />
+    )}
+    {siteConfig.verification?.yandex && (
+      <meta
+        name="yandex-verification"
+        content={siteConfig.verification.yandex}
+      />
+    )}
+
     <meta property="og:site_name" content={siteConfig.title} />
     <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={pageTitle} />
