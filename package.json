@@ -6,7 +6,7 @@
     "dev": "node scripts/compile-typst.js && astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "build": "node scripts/generate-icons.js && node scripts/compile-typst.js && astro build && pagefind --site dist",
+    "build": "node scripts/generate-icons.js && node scripts/compile-typst.js && astro build && pagefind --site dist && node scripts/copy-pagefind.js",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
