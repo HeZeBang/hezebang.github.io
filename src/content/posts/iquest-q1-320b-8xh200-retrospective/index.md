@@ -150,6 +150,7 @@ $$
 
 <figure style="margin:1.75rem 0;">
 <svg viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="决赛 8 小时得分演进图" style="width:100%;height:auto;display:block;">
+  <rect x="0" y="0" width="920" height="220" rx="8" fill="#faf9f5"/>
   <line x1="60" y1="170" x2="890" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
   <line x1="60" y1="22" x2="60" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
   <line x1="60" y1="125" x2="890" y2="125" stroke="#e5e2d7" stroke-dasharray="2 2"/>
