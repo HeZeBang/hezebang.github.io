@@ -1,0 +1,26 @@
+<svg viewBox="0 0 920 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单步流水线与带宽图">
+  <rect x="0" y="0" width="920" height="232" rx="8" fill="#faf9f5"/>
+        <text x="18" y="18" font-size="12" font-weight="700" fill="#1a2433">单实例单步解码流水线：6.096 ms（整步录进单张 CUDA Graph）</text>
+        <rect x="18" y="28" width="108" height="32" rx="4" fill="#1d4ed8"/><text x="72" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">前处理 0.76ms</text>
+        <rect x="128" y="28" width="184" height="32" rx="4" fill="#0f766e"/><text x="220" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">FP8 注意力 1.30ms</text>
+        <rect x="314" y="28" width="382" height="32" rx="4" fill="#be123c"/><text x="505" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">W4A8 MoE 专家 2.70ms（44%）</text>
+        <rect x="698" y="28" width="113" height="32" rx="4" fill="#b45309"/><text x="754" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">NVLS 0.80ms</text>
+        <rect x="813" y="28" width="85" height="32" rx="4" fill="#6d28d9"/><text x="855" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">MTP 0.54ms</text>
+
+        <rect x="18" y="78" width="435" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="34" y="101" font-size="12.5" font-weight="700" fill="#1a2433">带宽对照（4 卡聚合 19.2 TB/s）</text>
+        <text x="34" y="126" font-size="11" fill="#475569">纯权重理论下限（~56.26 GB）</text>
+        <rect x="34" y="134" width="150" height="16" rx="4" fill="#94a3b8"/><text x="192" y="146" font-size="11" font-weight="700" fill="#475569">2.93 ms</text>
+        <text x="34" y="170" font-size="11" fill="#be123c">实测全步耗时</text>
+        <rect x="34" y="178" width="312" height="16" rx="4" fill="#be123c"/><text x="354" y="190" font-size="11" font-weight="700" fill="#be123c">6.096 ms</text>
+        <text x="34" y="210" font-size="10.5" fill="#64748b">有效权重带宽 9.23 TB/s（48.1% 利用率）</text>
+
+        <rect x="467" y="78" width="435" height="142" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="483" y="101" font-size="12.5" font-weight="700" fill="#1a2433">端到端效率：非解码损耗仅 ~5%</text>
+        <text x="483" y="128" font-size="11" fill="#475569">全卷有效吞吐：1,340.1 tok/s（764,117 tok ÷ 570.17s）</text>
+        <text x="483" y="148" font-size="11" fill="#475569">纯解码吞吐：1,412.6 tok/s</text>
+        <rect x="483" y="170" width="396" height="20" rx="5" fill="#e2e8f0"/>
+        <rect x="483" y="170" width="376" height="20" rx="5" fill="#0f766e"/>
+        <text x="671" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">端到端利用率 94.9%</text>
+        <text x="483" y="210" font-size="10.5" fill="#64748b">Prefill、分词、HTTP 路由与状态清理合占 ~5.1%</text>
+      </svg>

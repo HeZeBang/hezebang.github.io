@@ -1,0 +1,56 @@
+<svg viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="决赛 8 小时得分演进图">
+  <rect x="0" y="0" width="920" height="220" rx="8" fill="#faf9f5"/>
+        <line x1="60" y1="170" x2="890" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="22" x2="60" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="60" y1="125" x2="890" y2="125" stroke="#e5e2d7" stroke-dasharray="2 2"/>
+        <line x1="60" y1="80" x2="890" y2="80" stroke="#e5e2d7" stroke-dasharray="2 2"/>
+        <line x1="60" y1="35" x2="890" y2="35" stroke="#e5e2d7" stroke-dasharray="2 2"/>
+        <line x1="60" y1="26" x2="890" y2="26" stroke="#eceae2"/>
+        <text x="52" y="174" font-size="10.5" text-anchor="end" fill="#64748b">0</text>
+        <text x="52" y="129" font-size="10.5" text-anchor="end" fill="#64748b">500</text>
+        <text x="52" y="84" font-size="10.5" text-anchor="end" fill="#64748b">1000</text>
+        <text x="52" y="39" font-size="10.5" text-anchor="end" fill="#64748b">1500</text>
+        <text x="52" y="25" font-size="10" text-anchor="end" fill="#64748b">1600</text>
+
+        <circle cx="88" cy="14" r="4" fill="#0f766e"/><text x="98" y="18" font-size="11" font-weight="700" fill="#0f766e">线上得分 (题)</text>
+        <polygon points="195,9 190,18 200,18" fill="#1d4ed8"/><text x="206" y="18" font-size="11" font-weight="700" fill="#1d4ed8">解码吞吐 (tok/s)</text>
+
+        <polyline fill="none" stroke="#0f766e" stroke-width="2.4" points="110,138.1 370,45.1 505,45.9 640,41.6 785,32.7"/>
+        <polyline fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="5 3" points="110,87.0 240,88.2 370,64.4 505,57.0 785,42.8"/>
+
+        <circle cx="110" cy="138.1" r="4.5" fill="#0f766e" stroke="#faf9f5" stroke-width="1.5"/>
+        <text x="110" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">355</text>
+        <polygon points="110,82 105,91 115,91" fill="#1d4ed8"/>
+        <text x="110" y="76" font-size="10.5" text-anchor="middle" fill="#1d4ed8">922</text>
+        <text x="110" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#1a2433">02:08 基线</text>
+
+        <polygon points="240,83 235,92 245,92" fill="#1d4ed8"/>
+        <text x="240" y="76" font-size="10.5" text-anchor="middle" fill="#1d4ed8">909</text>
+        <text x="240" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#1a2433">04:21 双路4卡</text>
+
+        <circle cx="370" cy="45.1" r="4.5" fill="#0f766e" stroke="#faf9f5" stroke-width="1.5"/>
+        <text x="370" y="34" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">1,388</text>
+        <polygon points="370,59 365,68 375,68" fill="#1d4ed8"/>
+        <text x="370" y="80" font-size="10.5" text-anchor="middle" fill="#1d4ed8">1,173</text>
+        <text x="370" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#1a2433">05:44 自蒸馏</text>
+
+        <circle cx="505" cy="45.9" r="4.5" fill="#0f766e" stroke="#faf9f5" stroke-width="1.5"/>
+        <text x="505" y="35" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">1,379</text>
+        <polygon points="505,52 500,61 510,61" fill="#1d4ed8"/>
+        <text x="505" y="73" font-size="10.5" text-anchor="middle" fill="#1d4ed8">1,256</text>
+        <text x="505" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#1a2433">07:10 调强度</text>
+
+        <circle cx="640" cy="41.6" r="4.5" fill="#0f766e" stroke="#faf9f5" stroke-width="1.5"/>
+        <text x="640" y="31" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">1,427</text>
+        <text x="640" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#1a2433">08:09 清缓存(+39)</text>
+
+        <circle cx="785" cy="32.7" r="6" fill="#0f766e" stroke="#faf9f5" stroke-width="2"/>
+        <text x="785" y="21" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0f766e">1,526 🏆</text>
+        <polygon points="785,38 780,47 790,47" fill="#1d4ed8"/>
+        <text x="785" y="60" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1d4ed8">1,413</text>
+        <text x="785" y="191" font-size="11" font-weight="700" text-anchor="middle" fill="#0f766e">08:34 联合路由</text>
+
+        <line x1="870" y1="26" x2="870" y2="170" stroke="#fda4af" stroke-dasharray="3 3" stroke-width="1.5"/>
+        <text x="870" y="110" font-size="10.5" font-weight="700" text-anchor="middle" fill="#be123c">回滚</text>
+        <text x="870" y="191" font-size="10.5" text-anchor="middle" fill="#be123c">08:39 超1MB</text>
+      </svg>

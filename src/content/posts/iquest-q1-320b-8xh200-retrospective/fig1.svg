@@ -1,0 +1,113 @@
+<svg viewBox="0 0 920 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IQuest-Q1 88 层结构图">
+  <rect x="0" y="0" width="920" height="212" rx="8" fill="#faf9f5"/>
+        <text x="2" y="38" font-family="monospace" font-size="10.5" fill="#64748b">L0</text>
+        <text x="2" y="68" font-family="monospace" font-size="10.5" fill="#64748b">L22</text>
+        <text x="2" y="98" font-family="monospace" font-size="10.5" fill="#64748b">L44</text>
+        <text x="2" y="128" font-family="monospace" font-size="10.5" fill="#64748b">L66</text>
+        <!-- Row 0: layers 0..21 -->
+        <rect x="34" y="24" width="25" height="20" rx="3.5" fill="#7c3aed"/>
+        <rect x="64" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="94" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="124" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="154" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="184" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="214" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="244" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="274" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="304" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="334" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="364" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="394" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="424" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="454" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="484" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="514" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="544" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="574" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="604" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="634" y="24" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="664" y="24" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <!-- Row 1: layers 22..43 -->
+        <rect x="34" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="64" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="94" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="124" y="54" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="154" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="184" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="214" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="244" y="54" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="274" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="304" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="334" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="364" y="54" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="394" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="424" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="454" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="484" y="54" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="514" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="544" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="574" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="604" y="54" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="634" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="664" y="54" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <!-- Row 2: layers 44..65 -->
+        <rect x="34" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="64" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="94" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="124" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="154" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="184" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="214" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="244" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="274" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="304" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="334" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="364" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="394" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="424" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="454" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="484" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="514" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="544" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="574" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="604" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="634" y="84" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="664" y="84" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <!-- Row 3: layers 66..87 -->
+        <rect x="34" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="64" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="94" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="124" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="154" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="184" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="214" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="244" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="274" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="304" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="334" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="364" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="394" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="424" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="454" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="484" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="514" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="544" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="574" y="114" width="25" height="20" rx="3.5" fill="#14b8a6"/>
+        <rect x="604" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="634" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+        <rect x="664" y="114" width="25" height="20" rx="3.5" fill="#2563eb"/>
+
+        <rect x="34" y="158" width="12" height="12" rx="2" fill="#7c3aed"/><text x="52" y="169" font-size="11.5" fill="#334155">第 0 层：稠密 + 全注意 (1)</text>
+        <rect x="218" y="158" width="12" height="12" rx="2" fill="#2563eb"/><text x="236" y="169" font-size="11.5" fill="#334155">MoE + 全注意 (24)</text>
+        <rect x="368" y="158" width="12" height="12" rx="2" fill="#14b8a6"/><text x="386" y="169" font-size="11.5" fill="#334155">MoE + 滑窗注意 (63, W=4096)</text>
+
+        <line x1="705" y1="20" x2="705" y2="196" stroke="#dcd8cc" stroke-width="1"/>
+        <text x="722" y="42" font-size="18" font-family="monospace" font-weight="800" fill="#1a2433">320B / ~14B</text>
+        <text x="722" y="58" font-size="11" fill="#566375">总参数 / 每步激活参数</text>
+        <text x="722" y="88" font-size="18" font-family="monospace" font-weight="800" fill="#0f766e">98.45%</text>
+        <text x="722" y="104" font-size="11" fill="#566375">权重集中在 87 层 MoE</text>
+        <text x="722" y="134" font-size="18" font-family="monospace" font-weight="800" fill="#1d4ed8">160,000</text>
+        <text x="722" y="150" font-size="11" fill="#566375">词表大小</text>
+        <text x="722" y="180" font-size="18" font-family="monospace" font-weight="800" fill="#6d28d9">7 slots</text>
+        <text x="722" y="196" font-size="11" fill="#566375">官方 MTP 草稿槽位</text>
+      </svg>

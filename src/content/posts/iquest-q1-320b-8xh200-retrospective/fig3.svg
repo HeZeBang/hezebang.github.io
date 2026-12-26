@@ -1,0 +1,32 @@
+<svg viewBox="0 0 920 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="In-Think 自蒸馏示意图">
+  <rect x="0" y="0" width="920" height="198" rx="8" fill="#faf9f5"/>
+        <rect x="10" y="8" width="265" height="182" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="24" y="28" font-size="12" font-weight="700" fill="#334155">基座原始输出 ~1,516 tok</text>
+        <text x="24" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#6d28d9">&lt;think&gt;</text>
+        <rect x="24" y="53" width="237" height="50" rx="4" fill="#fff1f2" stroke="#fda4af" stroke-dasharray="4 3"/>
+        <text x="142" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">试错草稿 ~1,346 tok</text>
+        <text x="142" y="93" text-anchor="middle" font-size="10.5" fill="#9f1239">（整段丢弃）</text>
+        <text x="24" y="121" font-family="monospace" font-size="11" font-weight="700" fill="#6d28d9">&lt;/think&gt;</text>
+        <rect x="24" y="128" width="237" height="50" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+        <text x="142" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">正式回答：干净证明 (~170 tok)</text>
+        <text x="142" y="167" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#be123c">\boxed{17}</text>
+
+        <path d="M 278,153 C 324,153 320,92 362,92" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+        <polygon points="368,92 359,87 359,97" fill="#1d4ed8"/>
+        <text x="314" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#1d4ed8">搬进思考区</text>
+        <rect x="372" y="8" width="265" height="182" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+        <text x="386" y="28" font-size="12" font-weight="700" fill="#0f766e">自蒸馏目标 ~348 tok</text>
+        <text x="386" y="47" font-family="monospace" font-size="11" font-weight="700" fill="#6d28d9">&lt;think&gt;</text>
+        <rect x="386" y="54" width="237" height="74" rx="4" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+        <text x="504" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">干净证明（一步推完）</text>
+        <text x="504" y="105" text-anchor="middle" font-size="10.5" fill="#115e59">附 0.008 权重前向 KL 平滑</text>
+        <text x="386" y="151" font-family="monospace" font-size="11.5" font-weight="700" fill="#6d28d9">&lt;/think&gt;</text>
+        <text x="386" y="172" font-family="monospace" font-size="11.5" font-weight="700" fill="#be123c">\boxed{17}</text>
+
+        <line x1="658" y1="16" x2="658" y2="180" stroke="#dcd8cc" stroke-width="1"/>
+        <text x="674" y="34" font-size="12.5" font-weight="700" fill="#1a2433">关键收益</text>
+        <text x="674" y="66" font-size="11.5" fill="#334155">• 依然出自基座自己的语言分布</text>
+        <text x="674" y="92" font-size="11.5" fill="#334155">• 冻结的 MTP 草稿命中率不掉</text>
+        <text x="674" y="118" font-size="11.5" fill="#334155">• 只留做对且不绕圈的样本</text>
+        <text x="674" y="158" font-size="12" font-weight="700" fill="#0f766e">输出长度 −77% · 准确率反升</text>
+      </svg>

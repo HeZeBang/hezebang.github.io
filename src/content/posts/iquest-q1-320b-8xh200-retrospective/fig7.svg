@@ -1,0 +1,14 @@
+<svg viewBox="0 0 920 184" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="混合精度分层金字塔">
+  <rect x="0" y="0" width="920" height="184" rx="8" fill="#faf9f5"/>
+        <rect x="290" y="8" width="340" height="34" rx="5" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.4"/>
+        <text x="460" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6d28d9">FP32：Router · Norm · Sink（极小参数）</text>
+
+        <rect x="210" y="50" width="500" height="34" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+        <text x="460" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">BF16：160K 词表头 · MTP eh_proj (离群值 2420.3) / Query</text>
+
+        <rect x="130" y="92" width="660" height="34" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+        <text x="460" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">FP8：Attention 权重与 KV Cache · 少数长尾敏感 MoE 层</text>
+
+        <rect x="50" y="134" width="820" height="40" rx="5" fill="#fff1f2" stroke="#be123c" stroke-width="1.4"/>
+        <text x="460" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">W4A8 (4-bit)：87 层 MoE 专家（占 98.45% 参数，主带宽来源）</text>
+      </svg>
