@@ -1,6 +1,19 @@
 # build output
 dist/
-public/resume/
+
+# integration cache (esbuild config bundles, plugin-mode font subsets)
+.shirone/
+
+# Scratch directories the packaging pipeline creates when it transpiles the
+# theme's TypeScript generators. They should never survive a run; the pattern
+# is here so that an aborted one cannot reach a commit.
+.shirone-ts-*/
+
+# content repository working copy, provenance, and safe cleanup backups
+.content-src/
+.content-backup/
+content.lock.json
+Shirone-Content/
 
 # generated types
 .astro/
@@ -29,12 +42,44 @@ yarn.lock
 
 # ide
 .idea
+
+# generated font subsets
+src/assets/fonts/.subset/
+
+# left behind by versions that wrote the icon collection to disk
+src/generated/local-icon-collections.ts
 *.iml
-.claude
 
-# docs
-Firefly-docs/
+# anime snapshot data & downloaded covers
+src/data/anime-snapshots/*.json
+public/assets/anime/covers/*
+!public/assets/anime/covers/.gitkeep
 
-cache/
-package/
-.obsidian/
+# generated responsive moment thumbnails
+public/assets/moments/thumbnails/*
+!public/assets/moments/thumbnails/.gitkeep
+
+# local tooling artifacts
+.zcode/
+.codex-*.log
+research/
+
+# playwright
+.playwright-cli/
+test-results/
+playwright-report/
+tests/site/visual.spec.ts-snapshots/
+
+# Lighthouse local reports
+artifacts/lighthouse/*
+!artifacts/lighthouse/.gitkeep
+.lighthouseci/
+
+# generated AI skills plugin packages
+artifacts/shirone-ai-*
+
+# local generated resume artifacts
+public/resume/
+
+# local tooling
+.claude/

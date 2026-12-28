@@ -1,0 +1,198 @@
+---
+import { getImage } from "astro:assets";
+import Button from "@components/atoms/action/Button.svelte";
+import IconButton from "@components/atoms/action/IconButton.svelte";
+import Avatar from "@components/atoms/display/Avatar.svelte";
+import Card from "@components/atoms/display/Card.svelte";
+import Icon from "@components/atoms/display/Icon.svelte";
+import UmamiStats from "@components/organisms/UmamiStats.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { resolveImageAsset } from "@utils/asset-utils";
+import { url } from "@utils/url-utils";
+import { profileConfig } from "@/config";
+import type { ProfileWidget } from "@/types/sidebarConfig";
+
+interface Props {
+	class?: string;
+	style?: string;
+	widget?: ProfileWidget;
+	priority?: boolean;
+}
+
+const className = Astro.props.class;
+const style = Astro.props.style;
+const priority = Astro.props.priority ?? false;
+
+const config = profileConfig;
+const avatarAsset = await resolveImageAsset(config.avatar ?? "");
+let avatarUrl = typeof avatarAsset === "string" ? avatarAsset : avatarAsset.src;
+let avatarSrcset: string | undefined;
+let avatarWidth: number | undefined;
+let avatarHeight: number | undefined;
+if (typeof avatarAsset !== "string") {
+	const widths = [128, 256, 384, 512].filter(
+		(width) => width <= avatarAsset.width,
+	);
+	const candidates = await Promise.all(
+		widths.map(async (width) => ({
+			width,
+			image: await getImage({
+				src: avatarAsset,
+				width,
+				format: "webp",
+				quality: 72,
+			}),
+		})),
+	);
+	avatarUrl =
+		candidates.find(({ width }) => width === 256)?.image.src ??
+		candidates.at(-1)?.image.src ??
+		avatarAsset.src;
+	avatarSrcset = candidates
+		.map(({ image, width }) => `${image.src} ${width}w`)
+		.join(", ");
+	avatarWidth = avatarAsset.width;
+	avatarHeight = avatarAsset.height;
+}
+---
+<div class={className} style={style}>
+	<Card color="var(--card-bg)" radius="l" class="m3-profile p-3">
+    <a aria-label={i18n(I18nKey.goToAboutPage)} href={url('/about/')}
+       class="m3-profile__avatar-link">
+        <div class="m3-profile__avatar-overlay" aria-hidden="true">
+            <Icon icon="fa7-solid:address-card"
+                  class="m3-profile__avatar-icon" />
+        </div>
+        <Avatar
+            src={avatarUrl}
+			srcset={avatarSrcset}
+			sizes="(min-width: 1024px) 256px, 176px"
+			width={avatarWidth}
+			height={avatarHeight}
+			loading={priority ? "eager" : "lazy"}
+			fetchPriority={priority ? "high" : undefined}
+            alt={config.name}
+            size={176}
+            shape="square"
+        />
+    </a>
+    <div class="m3-profile__info px-2">
+        <div class="m3-profile__name">{config.name}</div>
+        <div class="m3-profile__bio">{config.bio}</div>
+        <div class="m3-profile__links flex flex-wrap justify-center mb-1">
+            {config.links.length > 1 && config.links.map(item =>
+                <IconButton href={item.url} target="_blank" rel="me" label={item.name} title={item.name}>
+                    <Icon icon={item.icon} class="text-[1.5rem]" />
+                </IconButton>
+            )}
+            {config.links.length == 1 && <Button href={config.links[0].url} target="_blank" ariaLabel={config.links[0].name}
+                                                 variant="text" size="small" class="!px-3 !font-bold !text-[var(--on-surface)]">
+                <Icon icon={config.links[0].icon} class="text-[1.5rem]"></Icon>
+                {config.links[0].name}
+            </Button>}
+        </div>
+        <UmamiStats variant="profile" />
+    </div>
+	</Card>
+</div>
+
+<script>
+	const clearPressed = (): void => {
+		document
+			.querySelectorAll(".m3-profile__avatar-link[data-pressed]")
+			.forEach((element) => element.removeAttribute("data-pressed"));
+	};
+
+	document.addEventListener("pointerdown", (event) => {
+		if (event.pointerType !== "touch") return;
+		const link = (event.target as Element | null)?.closest(
+			".m3-profile__avatar-link",
+		);
+		if (link instanceof HTMLElement) link.dataset.pressed = "";
+	});
+	document.addEventListener("pointerup", clearPressed);
+	document.addEventListener("pointercancel", clearPressed);
+</script>
+
+<style lang="stylus">
+.m3-profile
+	&__avatar-link
+		display: block
+		position: relative
+		margin: var(--m3e-space-1) auto var(--m3e-space-4)
+		max-width: 176px
+		border-radius: var(--shape-corner-m)
+		overflow: hidden
+		:global(.m3-avatar)
+			width: 100%
+		&:focus-visible
+			outline: 2px solid var(--primary)
+			outline-offset: 2px
+		@media (min-width: 1024px)
+			max-width: none
+			margin-top: 0
+
+	&__avatar-overlay
+		position: absolute
+		inset: 0
+		z-index: 1
+		display: grid
+		place-items: center
+		pointer-events: none
+		background-color: rgba(0, 0, 0, 0.3)
+		opacity: var(--profile-feedback, 0)
+		transition: opacity var(--m3e-duration-medium) var(--m3e-easing-standard), background-color var(--m3e-duration-medium) var(--m3e-easing-standard)
+
+	&__avatar-icon
+		color: #fff
+		font-size: 3rem
+		transform: scale(calc(0.9 + var(--profile-feedback, 0) * 0.1))
+		transition: transform var(--m3e-duration-medium) var(--m3e-easing-emphasized-decelerate)
+
+	&__avatar-link:is(:focus-visible, :active, [data-pressed])
+		--profile-feedback: 1
+
+	@media (hover: hover)
+		&__avatar-link:hover
+			--profile-feedback: 1
+
+	&__avatar-link:is(:active, [data-pressed]) .m3-profile__avatar-overlay
+		background-color: rgba(0, 0, 0, 0.5)
+
+	&__links
+		gap: 2px
+
+	&__links :global(.m3-icon-button)
+		width: 2.75rem
+		height: 2.75rem
+		background: var(--surface-container-highest)
+		--inner-corner: var(--shape-corner-s)
+		border-radius: var(--inner-corner)
+
+	&__links :global(.m3-icon-button:first-child)
+		border-radius: 50% var(--inner-corner) var(--inner-corner) 50%
+
+	&__links :global(.m3-icon-button:last-child)
+		border-radius: var(--inner-corner) 50% 50% var(--inner-corner)
+
+	&__links :global(.m3-icon-button:active)
+		--inner-corner: var(--shape-corner-xs)
+
+	&__name
+		font: var(--m3e-type-title-large)
+		font-weight: 700
+		text-align: center
+		margin: 0 0 0.375rem
+		color: var(--on-surface)
+		transition: color var(--m3e-duration-short) var(--m3e-easing-standard)
+
+	&__bio
+		font: var(--m3e-type-body-medium)
+		color: var(--on-surface-variant)
+		text-align: center
+		text-wrap: balance
+		margin: 0 0 var(--m3e-space-4)
+		line-height: 1.5
+		transition: color var(--m3e-duration-short) var(--m3e-easing-standard)
+</style>

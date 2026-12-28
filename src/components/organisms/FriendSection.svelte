@@ -1,0 +1,172 @@
+<script lang="ts">
+import Card from "@components/atoms/display/Card.svelte";
+import CollectionFilters from "@components/molecules/CollectionFilters.svelte";
+import EmptyState from "@components/molecules/EmptyState.svelte";
+import FriendCard from "@components/molecules/FriendCard.svelte";
+import ListPagination from "@components/molecules/ListPagination.svelte";
+import PageHeader from "@components/molecules/PageHeader.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { createListHistory } from "@utils/list-history";
+import { reveal } from "@utils/motion";
+import { normalizePage, normalizePageSize } from "@utils/pagination";
+import { onMount } from "svelte";
+import type { FriendItem } from "@/data/friends";
+
+let {
+	friends = [] as FriendItem[],
+	title = i18n(I18nKey.friends),
+	subtitle = i18n(I18nKey.friendsBanner),
+	pageSize = 12,
+}: {
+	friends?: FriendItem[];
+	title?: string;
+	subtitle?: string;
+	pageSize?: number;
+} = $props();
+
+let query = $state("");
+let selectedTag = $state("");
+let page = $state(1);
+let mounted = $state(false);
+let toolsEl = $state<HTMLElement | null>(null);
+
+const tagItems = $derived(
+	Array.from(new Set(friends.flatMap((friend) => friend.tags)))
+		.sort((a, b) => a.localeCompare(b))
+		.map((tag) => ({ value: tag, label: tag })),
+);
+
+const filtered = $derived.by(() => {
+	const normalizedQuery = query.trim().toLowerCase();
+
+	return friends.filter((friend) => {
+		if (selectedTag && !friend.tags.includes(selectedTag)) return false;
+		if (!normalizedQuery) return true;
+
+		let searchableHost = friend.siteurl;
+		try {
+			searchableHost = new URL(friend.siteurl).hostname;
+		} catch {
+			/* Keep the original URL when it cannot be parsed. */
+		}
+
+		return [friend.title, friend.desc, searchableHost, ...friend.tags].some(
+			(value) => value.toLowerCase().includes(normalizedQuery),
+		);
+	});
+});
+
+const size = $derived(normalizePageSize(pageSize));
+const totalPages = $derived(Math.ceil(filtered.length / size));
+const currentPage = $derived(normalizePage(page, totalPages));
+const visibleItems = $derived(
+	filtered.slice((currentPage - 1) * size, currentPage * size),
+);
+const visibleCount = $derived(filtered.length);
+
+function countLabel(count: number) {
+	return `${count} ${i18n(count === 1 ? I18nKey.friendsCount : I18nKey.friendsCounts)}`;
+}
+
+const listHistory = createListHistory({
+	read: (params) => {
+		query = params.get("q") || "";
+		selectedTag = params.get("tag") || "";
+		page = normalizePage(params.get("page"), totalPages);
+	},
+	write: (params) => {
+		for (const key of ["q", "tag", "page"]) params.delete(key);
+		if (query.trim()) params.set("q", query.trim());
+		if (selectedTag) params.set("tag", selectedTag);
+		if (currentPage > 1) params.set("page", String(currentPage));
+	},
+	element: () => toolsEl,
+});
+function setQuery(value: string) {
+	query = value;
+	page = 1;
+	listHistory.replace();
+}
+function setFilter(value: string) {
+	selectedTag = value;
+	page = 1;
+	listHistory.replace();
+}
+function changePage(value: number) {
+	const next = normalizePage(value, totalPages);
+	if (next === currentPage) return;
+	page = next;
+	listHistory.push();
+	listHistory.scroll();
+}
+
+onMount(() => {
+	mounted = true;
+	const disconnect = listHistory.connect();
+	listHistory.replace();
+	return disconnect;
+});
+</script>
+
+<Card color="var(--card-bg)" radius="l" class="friend-section px-3 py-4 sm:px-8 sm:py-6">
+	<PageHeader
+		icon="material-symbols:handshake-outline-rounded"
+		{title}
+		{subtitle}
+	/>
+
+	{#if friends.length > 0}
+		<div class="friend-section__tools" bind:this={toolsEl} tabindex="-1">
+			<CollectionFilters
+				bind:query={() => query, setQuery}
+				bind:category={() => selectedTag, setFilter}
+				items={tagItems}
+				label={i18n(I18nKey.friendsFilterLabel)}
+				count={countLabel(visibleCount)}
+			/>
+		</div>
+	{/if}
+
+	{#if visibleItems.length > 0}
+		{#key JSON.stringify([query, selectedTag, currentPage])}
+			<div class="friend-section__list" data-ssr-shown={typeof document === "undefined" ? "" : undefined} use:reveal>
+				{#each visibleItems as friend (friend.id)}
+					<FriendCard {friend} />
+				{/each}
+			</div>
+		{/key}
+		{#if !mounted && filtered.length > size}
+			<noscript>
+				<div class="friend-section__list">
+					{#each filtered.slice(size) as friend (friend.id)}
+						<FriendCard {friend} />
+					{/each}
+				</div>
+			</noscript>
+		{/if}
+	{:else}
+		<EmptyState
+			icon="material-symbols:search-off-outline-rounded"
+			label={friends.length === 0 ? i18n(I18nKey.noData) : i18n(I18nKey.friendsNoResults)}
+		/>
+	{/if}
+	{#if totalPages > 1}
+		<div class="friend-section__pagination">
+			<ListPagination {currentPage} {totalPages} onpagechange={changePage} />
+		</div>
+	{/if}
+</Card>
+
+<style lang="stylus">
+.friend-section
+	&__pagination
+		margin-top: var(--m3e-space-6)
+		min-height: 3rem
+
+	&__list
+		display: grid
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr))
+		gap: var(--m3e-space-4)
+		padding-top: var(--m3e-space-5)
+</style>
