@@ -57,7 +57,7 @@ export function TypstDocumentComponent(properties, children) {
 		);
 	}
 
-	const cardUuid = `TD${Math.random().toString(36).slice(-6)}`;
+	const cardUuid = `TD-${src}`;
 
 	// Download icon SVG (feather icons "download")
 	const downloadIcon = h(
@@ -115,23 +115,6 @@ export function TypstDocumentComponent(properties, children) {
 		],
 	);
 
-	const nCopyScript = h(
-		"script",
-		{ type: "text/javascript", defer: true },
-		`
-      document.getElementById('${cardUuid}-copy').addEventListener('click', function(e) {
-        e.preventDefault();
-        var url = new URL('${pdfPath}', window.location.origin).href;
-        navigator.clipboard.writeText(url).then(function() {
-          var btn = document.getElementById('${cardUuid}-copy');
-          var orig = btn.textContent;
-          btn.lastChild.textContent = ' Copied!';
-          setTimeout(function() { btn.lastChild.textContent = ' Copy Link'; }, 1500);
-        });
-      });
-    `,
-	);
-
 	const nActions = h("div", { class: "typst-actions" }, [
 		h(
 			"a",
@@ -145,13 +128,12 @@ export function TypstDocumentComponent(properties, children) {
 		h(
 			"a",
 			{
-				id: `${cardUuid}-copy`,
 				href: pdfPath,
 				class: "typst-copy-btn",
+				onclick: `navigator.clipboard.writeText(new URL('${pdfPath}', window.location.origin).href);this.lastChild.textContent=' Copied!';setTimeout(()=>{this.lastChild.textContent=' Copy Link'},1500);return false;`,
 			},
 			[linkIcon, " Copy Link"],
 		),
-		nCopyScript,
 	]);
 
 	return h(`div#${cardUuid}`, { class: "card-typst" }, [nPreview, nActions]);

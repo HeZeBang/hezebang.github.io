@@ -1,0 +1,146 @@
+---
+/**
+ * M3E 博客原子 — PagePagination 分页器（数据驱动）。
+ * currentPage / totalPages / buildUrl(page) 生成页码窗口（省略号折叠），
+ * 响应式双形态：
+ * - 窄容器（< 640px）：简化版 —— 上一页 + 「当前 / 总页」（点击原地变输入框
+ *   跳转）+ 下一页，避免窄屏塞满页码按钮；
+ * - 宽容器（≥ 640px）：完整页码行（箭头 + 页码窗口 + 省略号折叠）。
+ * 激活页 primary 实底；文案由消费方传 i18n 结果（不硬编码）。
+ */
+import Icon from "@components/atoms/display/Icon.svelte";
+import { paginationPages } from "@utils/pagination";
+
+interface Props {
+	currentPage: number;
+	totalPages: number;
+	/** 页码 → 链接地址（SSR 时由调用方注入，避免依赖路由工具） */
+	buildUrl: (page: number) => string;
+	/** 当前页左右展开的页码数（窗口宽 = adjacent*2+1） */
+	adjacent?: number;
+	/** 上一页 / 下一页 / 第 N 页 / 跳转到页面 / 导航名称（消费方传 i18n 结果） */
+	labels: {
+		prev: string;
+		next: string;
+		page: string;
+		jump: string;
+		nav: string;
+	};
+	class?: string;
+	style?: string;
+}
+
+const {
+	currentPage,
+	totalPages,
+	buildUrl,
+	adjacent = 2,
+	labels,
+	class: className,
+	style,
+} = Astro.props as Props;
+
+const HIDDEN = -1;
+const pages = paginationPages(currentPage, totalPages, adjacent);
+
+const prevUrl = currentPage > 1 ? buildUrl(currentPage - 1) : undefined;
+const nextUrl =
+	currentPage < totalPages ? buildUrl(currentPage + 1) : undefined;
+const jumpLabel = labels.jump;
+// 跳转链接模板：占位符 {page} 由客户端替换；第 1 页特殊（buildUrl(1) 可能是 "/"）
+const jumpTemplate = buildUrl(999_999).replace("999999", "{page}");
+const jumpFirst = buildUrl(1);
+const pageLabel = (p: number) => labels.page.replace("{page}", String(p));
+---
+
+{totalPages > 1 && (
+<nav class:list={["m3-blog-pagination", className]} aria-label={labels.nav} style={style}>
+	<span class="sr-only" aria-live="polite" aria-atomic="true">{pageLabel(currentPage)}</span>
+	<!-- 移动端简化版：prev + 当前/总页（点击跳转）+ next -->
+	<div class="m3-blog-pagination__mobile">
+		{prevUrl ? (
+			<a href={prevUrl} aria-label={labels.prev} class="m3-blog-pagination__arrow m3-state-layer">
+				<Icon icon="material-symbols:chevron-left-rounded" />
+			</a>
+		) : (
+			<span class="m3-blog-pagination__arrow m3-blog-pagination__arrow--disabled" aria-hidden="true">
+				<Icon icon="material-symbols:chevron-left-rounded" />
+			</span>
+		)}
+		<button
+			type="button"
+			class="m3-blog-pagination__jump m3-state-layer"
+			aria-label={`${jumpLabel} ${currentPage} / ${totalPages}`}
+			data-static-page-jump
+			data-current={currentPage}
+			data-total={totalPages}
+			data-href-template={jumpTemplate}
+			data-href-first={jumpFirst}
+		>
+			<span class="m3-blog-pagination__jump-current">{currentPage}</span>
+			<span class="m3-blog-pagination__jump-sep" aria-hidden="true">/</span>
+			<span class="m3-blog-pagination__jump-total">{totalPages}</span>
+		</button>
+		{nextUrl ? (
+			<a href={nextUrl} aria-label={labels.next} class="m3-blog-pagination__arrow m3-state-layer">
+				<Icon icon="material-symbols:chevron-right-rounded" />
+			</a>
+		) : (
+			<span class="m3-blog-pagination__arrow m3-blog-pagination__arrow--disabled" aria-hidden="true">
+				<Icon icon="material-symbols:chevron-right-rounded" />
+			</span>
+		)}
+	</div>
+
+	<!-- 桌面端完整版：箭头 + 页码窗口 + 省略号折叠 -->
+	<div class="m3-blog-pagination__desktop">
+		{prevUrl ? (
+			<a
+				href={prevUrl}
+				aria-label={labels.prev}
+				class="m3-blog-pagination__arrow m3-state-layer"
+			>
+				<Icon icon="material-symbols:chevron-left-rounded" />
+			</a>
+		) : (
+			<span class="m3-blog-pagination__arrow m3-blog-pagination__arrow--disabled" aria-hidden="true">
+				<Icon icon="material-symbols:chevron-left-rounded" />
+			</span>
+		)}
+		<div class="m3-blog-pagination__nums">
+			{pages.map((p) =>
+				p === HIDDEN ? (
+					<span class="m3-blog-pagination__ellipsis" aria-hidden="true">
+						<Icon icon="material-symbols:more-horiz" />
+					</span>
+				) : p === currentPage ? (
+					<span class="m3-blog-pagination__num m3-blog-pagination__num--active" aria-current="page">
+						{p}
+					</span>
+				) : (
+					<a class="m3-blog-pagination__num m3-state-layer" href={buildUrl(p)} aria-label={pageLabel(p)}>
+						{p}
+					</a>
+				),
+			)}
+		</div>
+		{nextUrl ? (
+			<a
+				href={nextUrl}
+				aria-label={labels.next}
+				class="m3-blog-pagination__arrow m3-state-layer"
+			>
+				<Icon icon="material-symbols:chevron-right-rounded" />
+			</a>
+		) : (
+			<span class="m3-blog-pagination__arrow m3-blog-pagination__arrow--disabled" aria-hidden="true">
+				<Icon icon="material-symbols:chevron-right-rounded" />
+			</span>
+		)}
+	</div>
+</nav>
+)}
+
+<style lang="stylus">
+@import "../../../styles/pagination.styl"
+</style>
